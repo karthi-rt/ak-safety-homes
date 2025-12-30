@@ -35,9 +35,17 @@
             background-position: center;
         }
 
-        .service-card:hover {
-            transform: translateY(-5px);
+        .service-card {
             transition: all 0.3s ease;
+            border-width: 2px;
+            border-color: transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--brand-gold);
+            background-color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
         }
 
         .gallery-item {
@@ -61,6 +69,12 @@
 
         .gallery-item:hover .gallery-overlay {
             opacity: 1;
+        }
+
+        /* Specific Hover Rule for the Gallery Button */
+        .btn-gallery-hover:hover {
+            background-color: #ffffff !important;
+            color: var(--brand-dark) !important;
         }
 
         .star-rating input {
@@ -117,7 +131,7 @@
             <p class="text-lg md:text-xl font-light mb-8 tracking-wide">Expert electrical, plumbing, and security solutions for <b>Houses, Commercial Spaces, and Schools</b> across the GTA.</p>
             <div class="flex flex-col md:flex-row justify-center gap-4">
                 <a href="#contact" class="bg-brand-gold text-brand-dark px-8 py-4 rounded font-bold hover:bg-yellow-500 transition">REQUEST A QUOTE</a>
-                <a href="#gallery" class="border border-white px-8 py-4 rounded font-bold hover:bg-white hover:text-brand-dark transition uppercase">VIEW PREVIOUS WORKS</a>
+                <a href="#gallery" class="btn-gallery-hover border border-white px-8 py-4 rounded font-bold transition uppercase">VIEW PREVIOUS WORKS</a>
             </div>
         </div>
     </header>
@@ -133,25 +147,25 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Electrical -->
-                <div class="service-card p-8 border border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
+                <div class="service-card p-8 border-2 border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
                     <div class="text-brand-gold text-4xl mb-6"><i class="fas fa-bolt"></i></div>
                     <h3 class="text-xl font-bold mb-4 uppercase tracking-tight">Electrical</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Full installation, wiring, and rapid troubleshooting of electrical issues for all property types.</p>
                 </div>
                 <!-- Plumbing -->
-                <div class="service-card p-8 border border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
+                <div class="service-card p-8 border-2 border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
                     <div class="text-brand-gold text-4xl mb-6"><i class="fas fa-faucet"></i></div>
                     <h3 class="text-xl font-bold mb-4 uppercase tracking-tight">Plumbing</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Pipe installation, leak detection, and fixture repairs delivered with modern plumbing technology.</p>
                 </div>
                 <!-- Solar Panel -->
-                <div class="service-card p-8 border border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
+                <div class="service-card p-8 border-2 border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
                     <div class="text-brand-gold text-4xl mb-6"><i class="fas fa-solar-panel"></i></div>
                     <h3 class="text-xl font-bold mb-4 uppercase tracking-tight">Solar Energy</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">End-to-end solar panel installation and maintenance to help you transition to sustainable power.</p>
                 </div>
                 <!-- CCTV & Security -->
-                <div class="service-card p-8 border border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
+                <div class="service-card p-8 border-2 border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
                     <div class="text-brand-gold text-4xl mb-6"><i class="fas fa-video"></i></div>
                     <h3 class="text-xl font-bold mb-4 uppercase tracking-tight">Security/CCTV</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Advanced CCTV camera installations and integrated security systems tailored for large or small spaces.</p>
