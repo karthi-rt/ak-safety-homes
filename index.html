@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A's Design & Construction | Technical & Utility Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --brand-gold: #D4AF37;
+            --brand-dark: #1A1A1A;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+            scroll-behavior: smooth;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-brand-dark { background-color: var(--brand-dark); }
+        .text-brand-gold { color: var(--brand-gold); }
+        .border-brand-gold { border-color: var(--brand-gold); }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)), 
+                        url('https://images.unsplash.com/photo-1621905235294-7500bed48ce4?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            background: rgba(26, 26, 26, 0.7);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+        .star-rating label {
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: var(--brand-gold);
+        }
+
+        .sector-badge {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--brand-gold);
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-brand-dark text-white py-4 px-6 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 border-2 border-brand-gold flex items-center justify-center font-bold text-xl text-brand-gold">A</div>
+                <span class="text-xl font-semibold tracking-wider uppercase">DESIGN & CONSTRUCTION</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest">
+                <a href="#services" class="hover:text-brand-gold transition">Services</a>
+                <a href="#feedback" class="hover:text-brand-gold transition">Feedback</a>
+                <a href="#about" class="hover:text-brand-gold transition">About</a>
+                <a href="#contact" class="hover:text-brand-gold transition">Contact</a>
+            </div>
+            <a href="tel:647-781-7053" class="bg-brand-gold text-brand-dark px-5 py-2 rounded-full font-bold text-sm hover:bg-yellow-500 transition">
+                CALL NOW
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient h-[80vh] flex items-center justify-center text-center text-white px-4">
+        <div class="max-w-4xl">
+            <h1 class="heading-font text-5xl md:text-7xl mb-6 text-brand-gold uppercase tracking-tighter">Powering Your Community</h1>
+            <p class="text-lg md:text-xl font-light mb-8 tracking-wide">Expert electrical, plumbing, and security solutions for <b>Houses, Commercial Spaces, and Schools</b> across the GTA.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#contact" class="bg-brand-gold text-brand-dark px-8 py-4 rounded font-bold hover:bg-yellow-500 transition">REQUEST A QUOTE</a>
+                <a href="#gallery" class="border border-white px-8 py-4 rounded font-bold hover:bg-white hover:text-brand-dark transition uppercase">VIEW PREVIOUS WORKS</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl mb-4">Our Core Services</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+                <p class="mt-4 text-gray-500 max-w-2xl mx-auto">Providing professional installation and rapid diagnostic support for essential infrastructure.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Electrical -->
+                <div class="service-card p-8 border border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
+                    <div class="text-brand-gold text-4xl mb-6"><i class="fas fa-bolt"></i></div>
+                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tight">Electrical</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Full installation, wiring, and rapid troubleshooting of electrical issues for all property types.</p>
+                </div>
+                <!-- Plumbing -->
+                <div class="service-card p-8 border border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
+                    <div class="text-brand-gold text-4xl mb-6"><i class="fas fa-faucet"></i></div>
+                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tight">Plumbing</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Pipe installation, leak detection, and fixture repairs delivered with modern plumbing technology.</p>
+                </div>
+                <!-- Solar Panel -->
+                <div class="service-card p-8 border border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
+                    <div class="text-brand-gold text-4xl mb-6"><i class="fas fa-solar-panel"></i></div>
+                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tight">Solar Energy</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">End-to-end solar panel installation and maintenance to help you transition to sustainable power.</p>
+                </div>
+                <!-- CCTV & Security -->
+                <div class="service-card p-8 border border-gray-100 shadow-sm rounded-xl bg-gray-50 text-center">
+                    <div class="text-brand-gold text-4xl mb-6"><i class="fas fa-video"></i></div>
+                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tight">Security/CCTV</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Advanced CCTV camera installations and integrated security systems tailored for large or small spaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors Section -->
+    <section id="sectors" class="py-16 px-6 bg-brand-dark text-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div>
+                <div class="text-brand-gold text-5xl mb-4"><i class="fas fa-home"></i></div>
+                <h4 class="text-2xl font-bold mb-2">Residential</h4>
+                <p class="text-gray-400">Trusted solutions for homeowners and residential developments.</p>
+            </div>
+            <div>
+                <div class="text-brand-gold text-5xl mb-4"><i class="fas fa-building"></i></div>
+                <h4 class="text-2xl font-bold mb-2">Commercial</h4>
+                <p class="text-gray-400">Reliable infrastructure for retail, offices, and warehouses.</p>
+            </div>
+            <div>
+                <div class="text-brand-gold text-5xl mb-4"><i class="fas fa-school"></i></div>
+                <h4 class="text-2xl font-bold mb-2">Institutional</h4>
+                <p class="text-gray-400">Safe and compliant systems for schools, colleges, and clinics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-brand-gold font-bold uppercase tracking-widest text-sm mb-2">Portfolio</p>
+                <h2 class="heading-font text-4xl mb-4">Previous Works</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Electrical Work (School/Commercial) -->
+                <div class="gallery-item rounded-lg aspect-square">
+                    <img src="https://images.unsplash.com/photo-1460518451285-cd7afdf1a9dc?auto=format&fit=crop&q=80&w=800" alt="Commercial Electrical" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <span class="sector-badge">Commercial</span>
+                        <h4 class="heading-font text-2xl mb-2">Office Panel Upgrade</h4>
+                        <p class="text-sm uppercase tracking-widest border-t border-brand-gold pt-2">Electrical Solutions</p>
+                    </div>
+                </div>
+                <!-- Solar Installation (School/Institutional) -->
+                <div class="gallery-item rounded-lg aspect-video lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=1200" alt="School Solar" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <span class="sector-badge">Institutional / Schools</span>
+                        <h4 class="heading-font text-2xl mb-2">Educational Facility Solar Array</h4>
+                        <p class="text-sm uppercase tracking-widest border-t border-brand-gold pt-2">Renewable Energy</p>
+                    </div>
+                </div>
+                <!-- Plumbing Work (Residential) -->
+                <div class="gallery-item rounded-lg aspect-square">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800" alt="House Plumbing" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <span class="sector-badge">Residential</span>
+                        <h4 class="heading-font text-2xl mb-2">House Pipe Maintenance</h4>
+                        <p class="text-sm uppercase tracking-widest border-t border-brand-gold pt-2">Plumbing Services</p>
+                    </div>
+                </div>
+                <!-- CCTV Installation (Commercial/School) -->
+                <div class="gallery-item rounded-lg aspect-square">
+                    <img src="https://images.unsplash.com/photo-1557597774-9d2739f8ff00?auto=format&fit=crop&q=80&w=800" alt="Security Setup" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <span class="sector-badge">Security</span>
+                        <h4 class="heading-font text-2xl mb-2">School Monitoring System</h4>
+                        <p class="text-sm uppercase tracking-widest border-t border-brand-gold pt-2">CCTV Camera Setup</p>
+                    </div>
+                </div>
+                <!-- Diagnostic Work -->
+                <div class="gallery-item rounded-lg aspect-square">
+                    <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&q=80&w=800" alt="Diagnostic" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <span class="sector-badge">Rapid Support</span>
+                        <h4 class="heading-font text-2xl mb-2">Technical Issue Diagnostic</h4>
+                        <p class="text-sm uppercase tracking-widest border-t border-brand-gold pt-2">GTA Service Areas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-brand-gold font-bold uppercase tracking-widest text-sm mb-2">Testimonials</p>
+                <h2 class="heading-font text-4xl mb-4">Client Feedback</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div class="space-y-8">
+                    <div class="p-8 bg-gray-50 rounded-2xl shadow-sm border-l-4 border-brand-gold italic">
+                        <div class="flex text-brand-gold mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">"The electrical system upgrade in our primary school was handled with extreme care for safety. Amandeep's team worked after hours to ensure zero disruption."</p>
+                        <p class="font-bold text-brand-dark">— Principal Mark R., Toronto Schools</p>
+                    </div>
+
+                    <div class="p-8 bg-gray-50 rounded-2xl shadow-sm border-l-4 border-brand-gold italic">
+                        <div class="flex text-brand-gold mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">"Top-tier solar installation for our commercial warehouse. They managed the entire process from permits to final inspection."</p>
+                        <p class="font-bold text-brand-dark">— Sarah J., Logistics Manager</p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-dark text-white p-10 rounded-3xl shadow-2xl">
+                    <h3 class="heading-font text-2xl mb-6 text-brand-gold">Share Your Experience</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); this.innerHTML='<div class=\'text-center py-10\'><i class=\'fas fa-check-circle text-brand-gold text-5xl mb-4\'></i><p class=\'text-xl\'>Thank you for your feedback!</p></div>';">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" class="bg-gray-800 border-none rounded-lg p-3 w-full focus:ring-2 focus:ring-brand-gold outline-none" required>
+                            <input type="text" placeholder="Sector (e.g. School, Home)" class="bg-gray-800 border-none rounded-lg p-3 w-full focus:ring-2 focus:ring-brand-gold outline-none" required>
+                        </div>
+                        
+                        <div class="py-2 flex items-center gap-4">
+                            <span class="text-sm text-gray-400">Rating:</span>
+                            <div class="star-rating flex flex-row-reverse justify-end">
+                                <input type="radio" id="star5" name="rating" value="5"><label for="star5" class="fas fa-star text-xl px-1"></label>
+                                <input type="radio" id="star4" name="rating" value="4"><label for="star4" class="fas fa-star text-xl px-1"></label>
+                                <input type="radio" id="star3" name="rating" value="3"><label for="star3" class="fas fa-star text-xl px-1"></label>
+                                <input type="radio" id="star2" name="rating" value="2"><label for="star2" class="fas fa-star text-xl px-1"></label>
+                                <input type="radio" id="star1" name="rating" value="1"><label for="star1" class="fas fa-star text-xl px-1"></label>
+                            </div>
+                        </div>
+
+                        <textarea rows="4" placeholder="How did we do? Write your review here..." class="bg-gray-800 border-none rounded-lg p-3 w-full focus:ring-2 focus:ring-brand-gold outline-none" required></textarea>
+                        
+                        <button type="submit" class="w-full bg-brand-gold text-brand-dark font-bold py-3 rounded-lg hover:bg-yellow-500 transition uppercase tracking-widest">Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-brand-dark text-white py-20 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1">
+                <h2 class="heading-font text-4xl mb-6 text-brand-gold">Amandeep Singh</h2>
+                <p class="text-lg font-light mb-6 leading-relaxed">
+                    With a focus on technical excellence and safety, A's Design & Construction provides essential utility services to Houses, Commercial properties, and Institutional spaces like Schools across the GTA. 
+                </p>
+                <div class="grid grid-cols-2 gap-4 text-sm uppercase tracking-widest">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-brand-gold"></i> Safety Compliant</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-brand-gold"></i> Commercial Certified</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-brand-gold"></i> Institutional Experts</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-brand-gold"></i> Licensed Security</div>
+                </div>
+            </div>
+            <div class="flex-1 relative">
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-brand-gold rounded-lg"></div>
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=800" alt="Technical Work" class="relative rounded-lg shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                <div class="bg-brand-dark text-white p-12 md:w-2/5">
+                    <h2 class="heading-font text-3xl mb-8 text-brand-gold">Get In Touch</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-phone text-brand-gold mt-1"></i>
+                            <div>
+                                <p class="text-xs uppercase text-gray-400">Phone</p>
+                                <a href="tel:647-781-7053" class="text-xl hover:text-brand-gold transition">647-781-7053</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-envelope text-brand-gold mt-1"></i>
+                            <div>
+                                <p class="text-xs uppercase text-gray-400">Email</p>
+                                <a href="mailto:as.designconstruction@gmail.com" class="text-lg hover:text-brand-gold transition break-all">as.designconstruction@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-map-marker-alt text-brand-gold mt-1"></i>
+                            <div>
+                                <p class="text-xs uppercase text-gray-400">Serving</p>
+                                <p class="text-lg">Greater Toronto Area (GTA)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="p-12 md:w-3/5 space-y-6" onsubmit="event.preventDefault(); document.getElementById('success').classList.remove('hidden');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase font-bold text-gray-500 mb-2">Name / Organization</label>
+                            <input type="text" placeholder="John Doe or School Name" class="w-full border-b-2 border-gray-200 focus:border-brand-gold outline-none py-2 transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase font-bold text-gray-500 mb-2">Email</label>
+                            <input type="email" placeholder="john@example.com" class="w-full border-b-2 border-gray-200 focus:border-brand-gold outline-none py-2 transition" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase font-bold text-gray-500 mb-2">Property Type</label>
+                            <select class="w-full border-b-2 border-gray-200 focus:border-brand-gold outline-none py-2 transition bg-transparent">
+                                <option>Residential House</option>
+                                <option>Commercial / Retail</option>
+                                <option>School / Institution</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase font-bold text-gray-500 mb-2">Inquiry Type</label>
+                            <select class="w-full border-b-2 border-gray-200 focus:border-brand-gold outline-none py-2 transition bg-transparent">
+                                <option>Electrical Installation/Fixing</option>
+                                <option>Plumbing Works</option>
+                                <option>Solar Panel Installation</option>
+                                <option>CCTV Camera Installation</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-gray-500 mb-2">Message</label>
+                        <textarea rows="4" placeholder="Tell us about the project requirements..." class="w-full border-b-2 border-gray-200 focus:border-brand-gold outline-none py-2 transition" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-dark text-white py-4 rounded-lg font-bold hover:bg-black transition uppercase tracking-widest shadow-lg">Send Inquiry</button>
+                    <p id="success" class="hidden text-green-600 text-center font-bold">Message sent! We will contact you shortly.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-10 px-6 text-center">
+        <div class="max-w-7xl mx-auto">
+            <div class="w-12 h-12 border-2 border-brand-gold flex items-center justify-center font-bold text-2xl text-brand-gold mx-auto mb-4">A</div>
+            <p class="text-gray-400 text-sm tracking-widest">&copy; 2023 A's Design & Construction. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
