@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --brand-gold: #D4AF37;
+    --brand-dark: #1A1A1A;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f9f9f9;
+    scroll-behavior: smooth;
+}
+
+.heading-font {
+    font-family: 'Playfair Display', serif;
+}
+
+.bg-brand-dark { background-color: var(--brand-dark); }
+.text-brand-gold { color: var(--brand-gold); }
+.border-brand-gold { border-color: var(--brand-gold); }
+
+.hero-gradient {
+    background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)), 
+                url('https://images.unsplash.com/photo-1621905235294-7500bed48ce4?auto=format&fit=crop&q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+}
+
+.service-card {
+    transition: all 0.3s ease;
+    border-width: 2px;
+    border-color: transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--brand-gold);
+    background-color: #ffffff;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item img {
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    background: rgba(26, 26, 26, 0.7);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* Specific Hover Rule for the Gallery Button */
+.btn-gallery-hover:hover {
+    background-color: #ffffff !important;
+    color: var(--brand-dark) !important;
+}
+
+.star-rating input {
+    display: none;
+}
+.star-rating label {
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: var(--brand-gold);
+}
+
+.sector-badge {
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--brand-gold);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 8px;
+}
